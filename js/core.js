@@ -56,6 +56,34 @@
     var h = window.location.hash.replace(/^#/, '');
     return h ? decodeURIComponent(h) : null;
   };
+  /* Scroll position on arrival: the page is built by script, so the browser's own
+     restore / #anchor jump lands in the wrong place. Take over: reloads and chapter /
+     case pages open at the top; the landing page's #work, #archive… links go to that
+     section once the page has settled. */
+  (function () {
+    try { window.history.scrollRestoration = 'manual'; } catch (e) {}
+    var nav = (window.performance && performance.getEntriesByType && performance.getEntriesByType('navigation')[0]) || {};
+    var reload = nav.type === 'reload';
+    document.addEventListener('DOMContentLoaded', function () {
+      var isLanding = !/(chapter|case)\.html$/.test(window.location.pathname);
+      var h = window.location.hash.replace(/^#/, '');
+      var target = isLanding && h && !reload ? document.getElementById(h) : null;
+      if (isLanding && h) { try { window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) {} }
+      var moved = false, stop = function () { moved = true; };
+      ['wheel', 'touchstart', 'keydown'].forEach(function (ev) { window.addEventListener(ev, stop, { passive: true, once: true }); });
+      var go = function () {
+        if (moved) return;
+        var y = 0;
+        if (target) y = target.getBoundingClientRect().top + window.pageYOffset - (parseFloat(getComputedStyle(target).scrollMarginTop) || 0);
+        window.scrollTo(0, Math.max(0, y));
+      };
+      go();
+      requestAnimationFrame(go);
+      if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { requestAnimationFrame(go); });
+      setTimeout(go, 350); setTimeout(go, 900);
+    });
+  })();
+
   KB.pageByHash = function () {
     // Going from one chapter/case to another: open the new one at the top.
     window.addEventListener('hashchange', function () {

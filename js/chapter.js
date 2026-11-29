@@ -21,7 +21,7 @@
       '<canvas id="head-cv" aria-hidden="true"></canvas>' +
       '<span class="bignum" aria-hidden="true">' + esc(C.num) + '</span>' +
       '<div class="in wrap-narrow">' +
-        '<header class="topbar"><a class="logo" href="index.html#work"><b>kb</b><span class="sub-l">' + ui('allWork') + '</span></a>' +
+        '<header class="topbar"><a class="logo" href="index.html"><b>kb</b><span class="sub-l">' + ui('allWork') + '</span></a>' +
           '<span style="display:flex;align-items:center;gap:16px"><span style="color:var(--soft)">EXP ' + KB.expLabel() + ' / 36</span>' + KB.langBtn() + '</span></header>' +
         '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px 48px">' +
           '<div class="exit" style="display:flex;flex-direction:column;gap:16px;max-width:820px;min-width:0">' +

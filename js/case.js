@@ -124,8 +124,8 @@
       case 'terminal':
         return '<div class="term"><div class="term-bar"><i></i><i></i><i></i><span>' + esc(s.title || '') + '</span></div>' +
           '<div class="term-b">' + (s.lines || []).map(function (x) {
-            return '<div class="tl' + (x.muted ? ' mu' : '') + (x.p === '$' ? ' cmd' : x.p === '✓' ? ' ok' : '') + '"><span class="tp">' + esc(x.p || '›') + '</span><span class="tx" data-full="' + esc(L(x.text)) + '">' + t(x.text) + '</span></div>';
-          }).join('') + '<div class="tl cur"><span class="tp">$</span><span class="caret"></span></div></div>' +
+            return '<div class="tln' + (x.muted ? ' mu' : '') + (x.p === '$' ? ' cmd' : x.p === '✓' ? ' ok' : '') + '"><span class="tp">' + esc(x.p || '›') + '</span><span class="tx" data-full="' + esc(L(x.text)) + '">' + t(x.text) + '</span></div>';
+          }).join('') + '<div class="tln cur"><span class="tp">$</span><span class="caret"></span></div></div>' +
           ((s.chips || []).length ? '<div class="term-chips"><span class="m">' + t(s.chipsLabel) + '</span>' + s.chips.map(function (c) { return '<span class="chip">' + t(c) + '</span>'; }).join('') + '</div>' : '') +
           '</div>' + (s.note ? '<p class="pw-note">' + t(s.note) + '</p>' : '');
       case 'days':
@@ -234,7 +234,7 @@
   });
   // terminal: lines type themselves out when it scrolls in
   document.querySelectorAll('.term').forEach(function (tm) {
-    var lines = [].slice.call(tm.querySelectorAll('.tl:not(.cur)'));
+    var lines = [].slice.call(tm.querySelectorAll('.tln:not(.cur)'));
     if (KB.reduce || !window.IntersectionObserver) { tm.classList.add('done'); return; }
     lines.forEach(function (ln) { ln.classList.add('wait'); ln.querySelector('.tx').textContent = ''; });
     var run = function () {

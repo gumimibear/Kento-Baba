@@ -37,7 +37,7 @@
     var hero =
       '<section class="pp-hero" id="pp-hero">' +
         '<canvas id="pp-cv" aria-hidden="true"></canvas>' +
-        '<header class="pp-top"><a class="logo" href="index.html#archive"><b>kb</b><span class="sub-l">' + ui('allWork') + '</span></a>' +
+        '<header class="pp-top"><a class="logo" href="index.html"><b>kb</b><span class="sub-l">' + ui('allWork') + '</span></a>' +
           '<span class="tr"><span>EXP ' + KB.expLabel() + ' / 36</span>' + KB.langBtn() + '</span></header>' +
         '<span class="pp-side micro">' + esc(sideLabel) + '</span>' +
         (P.jp ? '<span class="pp-jp" lang="ja" aria-hidden="true">' + esc(P.jp) + '</span>' : '') +
@@ -231,7 +231,7 @@
             '<button type="button" class="ph-x" id="ph-x">' + esc(KB.L({ en: 'EXIT', ja: '閉じる' })) + ' ✕</button></div>' +
           '<span class="rd">1/125&nbsp;&nbsp;F2.8&nbsp;&nbsp;ISO 400&nbsp;&nbsp;▸ <b id="ph-count">01</b> / <b id="ph-total">01</b>&nbsp;&nbsp;·&nbsp;&nbsp;' + esc(KB.touch ? KB.L({ en: 'TAP TO VIEW · SWIPE', ja: 'タップで表示 · スワイプ' }) : KB.L({ en: 'CLICK A PHOTO TO VIEW · SCROLL TO ADVANCE', ja: 'クリックで表示 · スクロールで次へ' })) + '</span></div>' +
         '<div class="ph-cam" id="ph-cam"><div class="ph-tilt" id="ph-tilt">' + cam + '</div><button type="button" class="ph-lensbtn" id="ph-lensbtn" aria-label="' + esc(KB.L({ en: 'Look through the camera', ja: 'カメラをのぞく' })) + '"></button></div>' +
-        '<header class="pp-top"><a class="logo" href="index.html#archive"><b>kb</b><span class="sub-l">' + ui('allWork') + '</span></a>' +
+        '<header class="pp-top"><a class="logo" href="index.html"><b>kb</b><span class="sub-l">' + ui('allWork') + '</span></a>' +
           '<span class="tr"><span>EXP ' + KB.expLabel() + ' / 36</span>' + KB.langBtn() + '</span></header>' +
         '<div class="ph-title" id="ph-title"><span class="pp-side micro" style="position:static">' + esc(sideLabel) + '</span>' +
           '<h1 class="ph-h1">' + t(P.title || K.title) + '</h1><p class="pp-hook">' + t(P.hook) + '</p>' +
