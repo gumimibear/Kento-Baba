@@ -95,7 +95,7 @@
     var ph = shots ? shots[i] : null, n = String(12 + i);
     frames += '<figure class="frame">' +
       (ph ? '<div class="photo"><img src="' + esc(ph.src) + '" alt="' + esc(L(ph.alt) || [ph.place, ph.year].filter(Boolean).join(' ')) + '" loading="lazy"></div>' : '<div class="photo">[ PHOTO ' + n + ' ]</div>') +
-      '<figcaption class="cap"><span>▸ ' + n + 'A</span><span>35MM · ISO 400</span><span>' + (ph ? esc([L(ph.place), ph.year].filter(Boolean).join(' · ').toUpperCase()) : ui('placeYear')) + '</span></figcaption></figure>';
+      '<figcaption class="cap"><span>▸ ' + n + 'A</span><span>35MM FILM</span><span>' + (ph ? esc([L(ph.place), ph.year].filter(Boolean).join(' · ').toUpperCase()) : ui('placeYear')) + '</span></figcaption></figure>';
   }
   // the other off-duty pages (music, fashion, design…) as small links under the film strip
   var offs = S.cases.filter(function (c) { return c.chapter === 'personal' && c.page && c.id !== 'film-photography'; });

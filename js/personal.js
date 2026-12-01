@@ -184,9 +184,14 @@
       var n = list ? list.length : 10;
       for (var i = 0; i < n; i++) {
         var ph = list ? list[i] : null;
-        phAll.push({ src: ph ? ph.src : '', cap: ph && ph.caption ? L(ph.caption) : '', cat: ph ? ph.category : (phFilters.length ? phFilters[i % phFilters.length].id : ''), n: i + 1 });
+        // category can be one id ('street') or several (['people', 'bw'])
+        var cats = ph ? [].concat(ph.category || []) : (phFilters.length ? [phFilters[i % phFilters.length].id] : []);
+        phAll.push({ src: ph ? ph.src : '', cap: ph && ph.caption ? L(ph.caption) : '', cats: cats, n: i + 1 });
       }
     })();
+    var catName = function (x) {
+      return x.cats.map(function (id) { var f = phFilters.filter(function (q) { return q.id === id; })[0]; return (f ? (f[KB.lang] || f.en) : id).toUpperCase(); }).join(' · ');
+    };
     function photoHero() {
       var spec = function (k) { var d = (P.specs || [])[k]; return d ? esc(L(d.label)) + ' — ' + esc(L(d.value)) : ''; };
       var det = function (k) { var d = (P.details || [])[k]; return d ? esc(L(d.label)) + ' — ' + esc(L(d.value)) : ''; };
@@ -374,15 +379,15 @@
       // timeline (share of the pinned scroll): zoom in → photos → zoom back out to the camera
       var Z0 = 0.04, Z1 = 0.24, F0 = 0.3, F1 = 0.82, O0 = 0.86, O1 = 0.98;
       var build = function (filter) {
-        shown = phAll.filter(function (x) { return filter === 'all' || x.cat === filter; });
+        shown = phAll.filter(function (x) { return filter === 'all' || x.cats.indexOf(filter) > -1; });
         if (!shown.length) shown = phAll.slice();
         lbItems.length = 0;
         strip.innerHTML = shown.map(function (x, i) {
-          lbItems.push({ src: x.src, cap: x.cap, label: pad(x.n) + 'A' + (x.cat ? ' · ' + x.cat.toUpperCase() : '') });
+          lbItems.push({ src: x.src, cap: x.cap, label: pad(x.n) + 'A' + (x.cats.length ? ' · ' + catName(x) : '') });
           var tints = ['98,120,255', '242,166,90', '176,124,255', '140,255,193', '255,214,170'];
           return '<button type="button" class="ph-fr" data-lb="' + i + '" style="--t:' + tints[(x.n - 1) % 5] + '" aria-label="' + esc(KB.L({ en: 'View photo ', ja: '写真を見る ' }) + x.n) + '">' +
             (x.src ? '<img src="' + esc(x.src) + '" alt="' + esc(x.cap) + '" loading="' + (i < 2 ? 'eager' : 'lazy') + '">' : '<span>[ PHOTO ' + pad(x.n) + ' ]</span>') +
-            '<span class="ed">▸ ' + pad(x.n) + 'A' + (x.cat ? ' · ' + esc(x.cat.toUpperCase()) : '') + '</span></button>';
+            '<span class="ed">▸ ' + pad(x.n) + 'A' + (x.cats.length ? ' · ' + esc(catName(x)) : '') + '</span></button>';
         }).join('');
         frs = strip.querySelectorAll('.ph-fr');
         tot.textContent = pad(shown.length);
