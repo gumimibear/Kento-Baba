@@ -698,10 +698,24 @@ window.SITE = {
           { id: 'street', en: 'Street', ja: 'ストリート' },
           { id: 'people', en: 'People', ja: '人' },
           { id: 'places', en: 'Places', ja: '風景' },
-          { id: 'night', en: 'Night', ja: '夜' }
+          { id: 'night', en: 'Night', ja: '夜' },
+          { id: 'bw', en: 'B&W film', ja: 'モノクロ' }
         ],
+        // category can be one filter id, or several: ['people', 'bw']
         photos: [
-          // { src: 'images/photography/01.jpg', category: 'street', caption: { en: 'Shibuya, 2025', ja: '渋谷、2025' } },
+          { src: 'images/photography/01-lasers.jpg', category: 'night', caption: { en: 'Lasers over the crowd', ja: '観客の上のレーザー' } },
+          { src: 'images/photography/02-dancing.jpg', category: ['people', 'night'], caption: { en: 'Dancing', ja: 'ダンス' } },
+          { src: 'images/photography/03-golf-ball.jpg', category: ['night', 'bw'], caption: { en: 'Golf ball', ja: 'ゴルフボール' } },
+          { src: 'images/photography/04-low-tide.jpg', category: ['people', 'places', 'bw'], caption: { en: 'Low tide', ja: '干潮' } },
+          { src: 'images/photography/05-mirror.jpg', category: ['people', 'bw'], caption: { en: 'In the mirror', ja: '鏡の中' } },
+          { src: 'images/photography/06-sandwich.jpg', category: 'street', caption: { en: 'Sandwich', ja: 'サンドイッチ' } },
+          { src: 'images/photography/07-story-bridge-skyline.jpg', category: 'places', caption: { en: 'Story Bridge, Brisbane', ja: 'ストーリーブリッジ、ブリスベン' } },
+          { src: 'images/photography/08-ordinary-but-unordinary.jpg', category: ['street', 'night'], caption: { en: 'Ordinary but unordinary', ja: 'Ordinary but unordinary' } },
+          { src: 'images/photography/09-citycat.jpg', category: 'places', caption: { en: 'CityCat, Brisbane River', ja: 'シティキャット、ブリスベン川' } },
+          { src: 'images/photography/10-green-bridge.jpg', category: 'places', caption: { en: 'Across the river, Brisbane', ja: '川の向こう、ブリスベン' } },
+          { src: 'images/photography/11-bridge-walk.jpg', category: ['street', 'people'], caption: { en: 'Walking home, Brisbane', ja: '帰り道、ブリスベン' } },
+          { src: 'images/photography/12-bridge-walk-2.jpg', category: 'street', caption: { en: 'Golden hour on the bridge', ja: '橋の上のゴールデンアワー' } },
+          { src: 'images/photography/13-river.jpg', category: 'places', caption: { en: 'Brisbane River', ja: 'ブリスベン川' } }
         ],
         manifestoHead: { en: 'Why I shoot', ja: 'なぜ撮るのか' },
         manifesto: { en: '[Why you shoot — film or digital, what you look for, and what it taught you about framing a story.]', ja: '［写真を撮る理由 — フィルムでもデジタルでも、何を見ているか、物語の切り取り方について学んだこと。］' },
@@ -830,7 +844,18 @@ window.SITE = {
   /* ---------- Film photos on the landing page ("Through the lens") ----------
      Add up to ~12. Wide (3:2) photos look best.
      { src: 'images/film/01.jpg', place: 'Tokyo', year: '2025' }          */
-  film: [],
+  film: [
+    { src: 'images/photography/07-story-bridge-skyline.jpg', place: 'Brisbane' },
+    { src: 'images/photography/08-ordinary-but-unordinary.jpg', place: 'Brisbane' },
+    { src: 'images/photography/04-low-tide.jpg', place: { en: 'Low tide', ja: '干潮' } },
+    { src: 'images/photography/01-lasers.jpg', place: { en: 'Night', ja: '夜' } },
+    { src: 'images/photography/09-citycat.jpg', place: 'Brisbane' },
+    { src: 'images/photography/03-golf-ball.jpg', place: { en: 'B&W', ja: 'モノクロ' } },
+    { src: 'images/photography/06-sandwich.jpg', place: 'Brisbane' },
+    { src: 'images/photography/13-river.jpg', place: 'Brisbane' },
+    { src: 'images/photography/05-mirror.jpg', place: { en: 'B&W', ja: 'モノクロ' } },
+    { src: 'images/photography/10-green-bridge.jpg', place: 'Brisbane' }
+  ],
 
   /* ---------- Toolkit ---------- */
   tools: [
